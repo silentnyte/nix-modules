@@ -1,0 +1,43 @@
+# nsTailscale Module
+
+Deploys and configures the nsTailscale module.
+
+## Additional Instructions & Links
+
+nix-system-modules/modules/nsTailscale/default.nix
+
+## Overview
+
+This module is configured using `nsModules.nsTailscale` in your host's configurations.
+
+## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
+
+Add the following code snippet to your machine's configuration to enable and configure the module:
+
+```nix
+nsModules.nsTailscale = {
+  enable = true;
+  allowedTCPPorts = [ ];
+  allowedUDPPorts = [ ];
+  authKey = "value";
+  extraUpFlags = [ ];
+  interfaceName = "tailscale0";
+  loginServer = "value";
+  port = 41641;
+  trusted = false;
+};
+```
+
+## Configuration Options
+
+| Option | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `allowedTCPPorts` | `listOf port` | `[]` | List of TCP ports to allow on the Tailscale interface. |
+| `allowedUDPPorts` | `listOf port` | `[]` | List of UDP ports to allow on the Tailscale interface. |
+| `authKey` | `nullOr path` | `null` | Path to the sops-managed secret file containing the pre-auth key for non-interactive tailscale up. |
+| `extraUpFlags` | `listOf str` | `[]` | Additional command-line flags to pass to the tailscale up command. |
+| `interfaceName` | `str` | `"tailscale0"` | Name of the Tailscale network interface. |
+| `loginServer` | `nullOr str` | `null` | Tailscale or Headscale login coordination server URL (e.g. https://headscale.example.com). |
+| `port` | `port` | `41641` | The UDP port for the Tailscale daemon to listen on for peer traffic. |
+| `trusted` | `bool` | `false` | Whether to mark the Tailscale interface as trusted (accept all incoming traffic). Defaults to false for strict port security. |
+

@@ -2,7 +2,7 @@
 
 Custom NixOS system-level modules (systemd services, node metrics, partition tools, virtualization) in the `nix-platform` ecosystem.
 
-See the [nix-platform README](../nix-platform/README.md) for how this fits into the overall system.
+See the [nix-platform README](../README.md) for how this fits into the overall system.
 
 ---
 
@@ -11,6 +11,7 @@ See the [nix-platform README](../nix-platform/README.md) for how this fits into 
 - **Depends on**:
   - `nixpkgs` (stable NixOS 25.11 channel).
   - [disko](https://github.com/nix-community/disko) (declarative disk partition manager).
+  - [impermanence](https://github.com/nix-community/impermanence) (ephemeral root filesystem persistence).
   - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (provides system-level Quadlet configuration).
   - [nixos-vscode-server](https://github.com/nix-community/nixos-vscode-server) (system-level VS Code server service).
 - **Depended on by**:
@@ -22,12 +23,16 @@ See the [nix-platform README](../nix-platform/README.md) for how this fits into 
 
 Custom NixOS modules are located under `modules/` and exported via `nixosModules.default`:
 
-- **nsDiskoVPS**: Declarative Disko partitioning setup for VPS nodes.
+- **nsBtrbkSnapshots**: Automated Btrfs snapshots and retention policy management via `btrbk`.
 - **nsDockerRootless**: System-level configuration for running rootless Docker.
 - **nsNodeExporter**: Prometheus Node Exporter configuration (metrics logging).
+- **nsPersistence**: Ephemeral root filesystem persistence using `impermanence`.
 - **nsPodman**: Host-level configurations for rootless Podman execution (UID/GID mappings, setuid helper packages, memory overrides).
 - **nsQuadletNix**: System-level quadlet configuration.
+- **nsRestic**: Declarative encrypted system and application backups using Restic.
+- **nsTailscale**: Declarative Tailscale mesh networking with routing and auth key management.
 - **nsVscodeServer**: System-level VS Code server deployment.
+- **nsWireguardHost**: Host-level WireGuard interface and network configuration.
 - **nsTemplate**: A baseline template for writing new system-level NixOS modules.
 - **nsTestQuadlet**: Test configuration for checking Quadlet.
 

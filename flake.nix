@@ -19,6 +19,7 @@
   };
 
   outputs = {
+    self,
     nixpkgs,
     disko,
     impermanence,
@@ -42,6 +43,18 @@
         nixos-vscode-server.nixosModules.default
         ./modules/default.nix
       ];
+    };
+
+    nixosConfigurations.ci = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        self.nixosModules.default
+        ./tests/ci.nix
+      ];
+    };
+
+    checks.x86_64-linux = {
+      ci-eval = self.nixosConfigurations.ci.config.system.build.toplevel;
     };
 
     # Formatter

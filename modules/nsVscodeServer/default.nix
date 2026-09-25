@@ -7,7 +7,7 @@ with lib; let
   cfg = config.nsModules.nsVscodeServer;
 in {
   options.nsModules.nsVscodeServer = {
-    enable = options.mkEnableOption "VS Code Server and nix-ld support";
+    enable = mkEnableOption "VS Code Server and nix-ld support";
   };
 
   config = mkIf cfg.enable {

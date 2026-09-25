@@ -8,7 +8,7 @@ with lib; let
   cfg = config.nsModules.${nameMod};
 in {
   options.nsModules.${nameMod} = {
-    enable = options.mkEnableOption "Test Quadlet";
+    enable = mkEnableOption "Test Quadlet";
   };
 
   config = mkIf cfg.enable {

@@ -19,7 +19,8 @@ nsModules.nsTailscale = {
   enable = true;
   allowedTCPPorts = [ ];
   allowedUDPPorts = [ ];
-  authKey = "value";
+  authKeyFile = "value";
+  autoHeal = true;
   extraUpFlags = [ ];
   interfaceName = "tailscale0";
   loginServer = "value";
@@ -34,7 +35,8 @@ nsModules.nsTailscale = {
 | :--- | :--- | :--- | :--- |
 | `allowedTCPPorts` | `listOf port` | `[]` | List of TCP ports to allow on the Tailscale interface. |
 | `allowedUDPPorts` | `listOf port` | `[]` | List of UDP ports to allow on the Tailscale interface. |
-| `authKey` | `nullOr path` | `null` | Path to the sops-managed secret file containing the pre-auth key for non-interactive tailscale up. |
+| `authKeyFile` | `nullOr path` | `null` | Path to the sops-managed secret file containing the pre-auth key for non-interactive tailscale up. |
+| `autoHeal` | `bool` | `true` | Whether to enable a periodic health watchdog to automatically restart tailscaled if it gets stuck in an uninitialized or NoState error state. |
 | `extraUpFlags` | `listOf str` | `[]` | Additional command-line flags to pass to the tailscale up command. |
 | `interfaceName` | `str` | `"tailscale0"` | Name of the Tailscale network interface. |
 | `loginServer` | `nullOr str` | `null` | Tailscale or Headscale login coordination server URL (e.g. https://headscale.example.com). |

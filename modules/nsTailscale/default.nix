@@ -2,6 +2,7 @@
 {
   config,
   lib,
+  pkgs,
   systemInfo ? null,
   ...
 }:
@@ -58,6 +59,12 @@ in {
       default = [];
       description = "Additional command-line flags to pass to the tailscale up command.";
     };
+
+    autoHeal = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Whether to enable a periodic health watchdog to automatically restart tailscaled if it gets stuck in an uninitialized or NoState error state.";
+    };
   };
 
   config = mkIf cfg.enable {
@@ -68,6 +75,35 @@ in {
       extraUpFlags =
         cfg.extraUpFlags
         ++ optional (cfg.loginServer != null) "--login-server=${cfg.loginServer}";
+    };
+
+    systemd.services.tailscaled = {
+      after = ["network-online.target"];
+      wants = ["network-online.target"];
+    };
+
+    systemd.services.tailscale-heal = mkIf cfg.autoHeal {
+      description = "Tailscale Self-Healing Watchdog";
+      after = ["network-online.target" "tailscaled.service"];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = pkgs.writeShellScript "tailscale-heal" ''
+          STATUS=$(${pkgs.tailscale}/bin/tailscale status 2>&1 || true)
+          if echo "$STATUS" | grep -qE "unexpected state: NoState|fetch control key: 404"; then
+            echo "Tailscale detected in unhealthy state (NoState). Restarting tailscaled..."
+            ${pkgs.systemd}/bin/systemctl restart tailscaled.service
+          fi
+        '';
+      };
+    };
+
+    systemd.timers.tailscale-heal = mkIf cfg.autoHeal {
+      description = "Check Tailscale connectivity and heal if stuck";
+      wantedBy = ["timers.target"];
+      timerConfig = {
+        OnBootSec = "20s";
+        OnUnitActiveSec = "1m";
+      };
     };
 
     networking.firewall = {

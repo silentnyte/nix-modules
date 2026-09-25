@@ -58,9 +58,9 @@ in {
   };
 
   config = mkIf (cfg.enable && cfg.repositories != {}) {
-    services.restic.backups =
-      mapAttrs (name: repoCfg: {
-        inherit (repoCfg) repository passwordFile timerConfig credentialsFile;
+    services.restic.backups = mapAttrs (name: repoCfg:
+      {
+        inherit (repoCfg) repository passwordFile timerConfig;
         paths = standardPaths;
         extraBackupArgs =
           [
@@ -69,7 +69,10 @@ in {
           ]
           ++ map (t: "--tag=${t}") repoCfg.tags;
         pruneOpts = standardPruneOpts;
+      }
+      // optionalAttrs (repoCfg.credentialsFile != null) {
+        environmentFile = repoCfg.credentialsFile;
       })
-      cfg.repositories;
+    cfg.repositories;
   };
 }

@@ -7,10 +7,38 @@ with lib; let
   cfg = config.nsModules.nsNodeExporter;
 in {
   options.nsModules.nsNodeExporter = {
-    enable = options.mkEnableOption "Node Exporter";
+    enable = mkEnableOption "Node Exporter";
+    openFirewall = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Whether to allow internal access to Node Exporter in the firewall.";
+    };
+    allowedRanges = mkOption {
+      type = types.listOf types.str;
+      default = [
+        "127.0.0.0/8"
+        "10.0.0.0/8"
+        "172.16.0.0/12"
+        "192.168.0.0/16"
+        "100.64.0.0/10"
+        "::1/128"
+        "fd00::/8"
+        "fe80::/10"
+      ];
+      description = "Internal CIDR ranges permitted to access the Node Exporter port.";
+    };
   };
 
   config = mkIf cfg.enable {
+    networking.firewall.extraCommands = mkIf cfg.openFirewall (let
+      isV6 = s: hasInfix ":" s;
+      v4Ranges = filter (s: !isV6 s) cfg.allowedRanges;
+      v6Ranges = filter isV6 cfg.allowedRanges;
+      v4Rules = map (range: "iptables -A nixos-fw -p tcp --dport ${toString config.services.prometheus.exporters.node.port} -s ${range} -m comment --comment \"node-exporter-internal\" -j nixos-fw-accept") v4Ranges;
+      v6Rules = map (range: "ip6tables -A nixos-fw -p tcp --dport ${toString config.services.prometheus.exporters.node.port} -s ${range} -m comment --comment \"node-exporter-internal\" -j nixos-fw-accept") v6Ranges;
+    in
+      concatStringsSep "\n" (v4Rules ++ v6Rules) + "\n"
+    );
     services.prometheus.exporters.node = {
       enable = true;
       port = 9100;

@@ -85,6 +85,7 @@ in {
     systemd.services.tailscale-heal = mkIf cfg.autoHeal {
       description = "Tailscale Self-Healing Watchdog";
       after = ["network-online.target" "tailscaled.service"];
+      wants = ["network-online.target" "tailscaled.service"];
       serviceConfig = {
         Type = "oneshot";
         ExecStart = pkgs.writeShellScript "tailscale-heal" ''

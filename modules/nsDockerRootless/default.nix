@@ -20,10 +20,10 @@ in {
   config = mkIf cfg.enable {
     virtualisation.docker = {
       enable = true;
-      package = cfg.package;
+      inherit (cfg) package;
       rootless = {
         enable = true;
-        package = cfg.package;
+        inherit (cfg) package;
         setSocketVariable = true;
       };
     };

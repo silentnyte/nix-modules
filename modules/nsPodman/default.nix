@@ -32,7 +32,7 @@ in {
   config = mkIf cfg.enable {
     virtualisation.podman = {
       enable = true;
-      dockerCompat = true;
+      dockerCompat = mkDefault true;
       defaultNetwork.settings.dns_enabled = true;
       extraPackages = optional cfg.enableBtrfs pkgs.btrfs-progs;
     };

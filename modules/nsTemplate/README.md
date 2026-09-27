@@ -17,13 +17,6 @@ Add the following code snippet to your machine's configuration to enable and con
 ```nix
 nsModules.nsTemplate = {
   enable = true;
-  port = 8080;
 };
 ```
-
-## Configuration Options
-
-| Option | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `port` | `port` | `8080` | Port the service listens on. |
 

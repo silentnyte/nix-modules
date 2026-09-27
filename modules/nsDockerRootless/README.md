@@ -13,6 +13,13 @@ Add the following code snippet to your machine's configuration to enable and con
 ```nix
 nsModules.nsDockerRootless = {
   enable = true;
+  package = "value";
 };
 ```
+
+## Configuration Options
+
+| Option | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `package` | `package` | `<derivation docker-29.6.0>` | The Docker package to use for the rootless Docker daemon. |
 

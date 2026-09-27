@@ -40,7 +40,7 @@ nsModules.nsWireguardHost = {
 | `listenPort` | `port` | `None` | The UDP port for the host WireGuard interface to listen on. |
 | `peers` | `listOf submodule` | `[ ]` | List of WireGuard peers to connect to this host. |
 | `peers.*.allowedIPs` | `listOf str` | `None` | The list of IP addresses/subnets routed to this peer. |
-| `peers.*.endpoint` | `null or string` | `null` | The peer's endpoint address (host:port). |
+| `peers.*.endpoint` | `null or str` | `null` | The peer's endpoint address (host:port). |
 | `peers.*.persistentKeepalive` | `null or signed integer` | `null` | Interval in seconds between keepalive packets. |
 | `peers.*.publicKey` | `str` | `None` | The base64 public key of the peer. |
 | `privateKeyFile` | `path` | `None` | Path to the sops-managed secret file containing the WireGuard private key. |

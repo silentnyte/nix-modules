@@ -39,7 +39,7 @@ nsModules.nsTailscale = {
 | `autoHeal` | `bool` | `true` | Whether to enable a periodic health watchdog to automatically restart tailscaled if it gets stuck in an uninitialized or NoState error state. |
 | `extraUpFlags` | `listOf str` | `[ ]` | Additional command-line flags to pass to the tailscale up command. |
 | `interfaceName` | `str` | `"tailscale0"` | Name of the Tailscale network interface. |
-| `loginServer` | `null or string` | `null` | Tailscale or Headscale login coordination server URL (e.g. https://headscale.example.com). |
+| `loginServer` | `null or str` | `null` | Tailscale or Headscale login coordination server URL (e.g. https://headscale.example.com). |
 | `port` | `port` | `41641` | The UDP port for the Tailscale daemon to listen on for peer traffic. |
 | `trusted` | `bool` | `false` | Whether to mark the Tailscale interface as trusted (accept all incoming traffic). Defaults to false for strict port security. |
 

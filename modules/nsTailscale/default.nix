@@ -102,7 +102,7 @@ in {
       description = "Check Tailscale connectivity and heal if stuck";
       wantedBy = ["timers.target"];
       timerConfig = {
-        OnBootSec = "20s";
+        OnBootSec = "3m";
         OnUnitActiveSec = "1m";
       };
     };

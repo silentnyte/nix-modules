@@ -85,18 +85,18 @@ in {
         "d ${systemInfo.persistStorageDir}/backups 0700 vops ${defaultGroup} -"
       ]
       ++ (concatMap (u: [
-          "d ${systemInfo.persistStateDir}/home/${u} 0700 ${u} ${defaultGroup} -"
-          "d ${systemInfo.persistStorageDir}/home/${u} 0700 ${u} ${defaultGroup} -"
-          "d ${systemInfo.homeRootDir}/${u} 0700 ${u} ${defaultGroup} -"
+          "d ${systemInfo.persistStateDir}/home/${u} 0755 ${u} ${defaultGroup} -"
+          "d ${systemInfo.persistStorageDir}/home/${u} 0755 ${u} ${defaultGroup} -"
+          "d ${systemInfo.homeRootDir}/${u} 0755 ${u} ${defaultGroup} -"
           "d ${systemInfo.homeRootDir}/${u}/.ssh 0700 ${u} ${defaultGroup} -"
         ])
         systemInfo.users)
       ++ (concatMap (u: [
-          "d ${systemInfo.persistStateDir}/home/${u}/stacks 0700 ${u} ${defaultGroup} -"
-          "d ${systemInfo.persistStateDir}/home/${u}/stacks/data 0700 ${u} ${defaultGroup} -"
-          "d ${systemInfo.persistStorageDir}/home/${u}/stacks 0700 ${u} ${defaultGroup} -"
-          "d ${systemInfo.persistStorageDir}/home/${u}/stacks/config 0700 ${u} ${defaultGroup} -"
-          "d ${systemInfo.homeRootDir}/${u}/stacks 0700 ${u} ${defaultGroup} -"
+          "d ${systemInfo.persistStateDir}/home/${u}/stacks 0755 ${u} ${defaultGroup} -"
+          "d ${systemInfo.persistStateDir}/home/${u}/stacks/data 0755 ${u} ${defaultGroup} -"
+          "d ${systemInfo.persistStorageDir}/home/${u}/stacks 0755 ${u} ${defaultGroup} -"
+          "d ${systemInfo.persistStorageDir}/home/${u}/stacks/config 0755 ${u} ${defaultGroup} -"
+          "d ${systemInfo.homeRootDir}/${u}/stacks 0755 ${u} ${defaultGroup} -"
         ])
         cfg.quadletUsers);
 

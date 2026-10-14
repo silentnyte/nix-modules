@@ -30,14 +30,15 @@ in {
   };
 
   config = mkIf cfg.enable {
-    networking.firewall.extraCommands = mkIf cfg.openFirewall (let
-      isV6 = s: hasInfix ":" s;
-      v4Ranges = filter (s: !isV6 s) cfg.allowedRanges;
-      v6Ranges = filter isV6 cfg.allowedRanges;
-      v4Rules = map (range: "iptables -A nixos-fw -p tcp --dport ${toString config.services.prometheus.exporters.node.port} -s ${range} -m comment --comment \"node-exporter-internal\" -j nixos-fw-accept") v4Ranges;
-      v6Rules = map (range: "ip6tables -A nixos-fw -p tcp --dport ${toString config.services.prometheus.exporters.node.port} -s ${range} -m comment --comment \"node-exporter-internal\" -j nixos-fw-accept") v6Ranges;
-    in
-      concatStringsSep "\n" (v4Rules ++ v6Rules) + "\n"
+    networking.firewall.extraCommands = mkIf cfg.openFirewall (
+      let
+        isV6 = s: hasInfix ":" s;
+        v4Ranges = filter (s: !isV6 s) cfg.allowedRanges;
+        v6Ranges = filter isV6 cfg.allowedRanges;
+        v4Rules = map (range: "iptables -A nixos-fw -p tcp --dport ${toString config.services.prometheus.exporters.node.port} -s ${range} -m comment --comment \"node-exporter-internal\" -j nixos-fw-accept") v4Ranges;
+        v6Rules = map (range: "ip6tables -A nixos-fw -p tcp --dport ${toString config.services.prometheus.exporters.node.port} -s ${range} -m comment --comment \"node-exporter-internal\" -j nixos-fw-accept") v6Ranges;
+      in
+        concatStringsSep "\n" (v4Rules ++ v6Rules) + "\n"
     );
     services.prometheus.exporters.node = {
       enable = true;

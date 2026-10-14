@@ -82,8 +82,11 @@ in {
         "d ${systemInfo.persistStateDir} 0755 root root -"
         "d ${systemInfo.persistStorageDir} 0755 root root -"
         "d ${systemInfo.persistMediaDir} 0755 vops ${defaultGroup} -"
-        "d ${systemInfo.persistStorageDir}/backups 0700 vops ${defaultGroup} -"
+        "d ${systemInfo.persistBackupDir} 0755 root root -"
+        "d ${systemInfo.persistBackupDir}/dumps 0700 root root -"
       ]
+      ++ optional (config.services ? borgbackup && config.services.borgbackup ? repos && config.services.borgbackup.repos != {})
+      "d ${systemInfo.persistBackupDir}/repos 0750 borg borg -"
       ++ (concatMap (u: [
           "d ${systemInfo.persistStateDir}/home/${u} 0755 ${u} ${defaultGroup} -"
           "d ${systemInfo.persistStorageDir}/home/${u} 0755 ${u} ${defaultGroup} -"

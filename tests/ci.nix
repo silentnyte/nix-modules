@@ -58,6 +58,7 @@ in {
     persistStateDir = "/tmp/persist/state";
     persistStorageDir = "/tmp/persist/storage";
     persistMediaDir = "/tmp/persist/media";
+    persistBackupDir = "/tmp/persist/backup";
     homeRootDir = "/home";
     users = ["ci"];
   };

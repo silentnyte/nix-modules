@@ -60,6 +60,20 @@ in {
       description = "Additional command-line flags to pass to the tailscale up command.";
     };
 
+    acceptDns = mkOption {
+      type = types.bool;
+      default = true;
+      description = ''
+        Whether tailscaled may manage DNS (MagicDNS) on this host.
+        Applied on every start via `tailscale set`, so it overrides
+        preferences saved by a manual `tailscale up`.
+
+        With the Headscale server setting `override_local_dns = false`,
+        this only adds a split route for the tailnet base domain and the
+        host keeps using its configured nameservers.
+      '';
+    };
+
     autoHeal = mkOption {
       type = types.bool;
       default = true;
@@ -75,6 +89,7 @@ in {
       extraUpFlags =
         cfg.extraUpFlags
         ++ optional (cfg.loginServer != null) "--login-server=${cfg.loginServer}";
+      extraSetFlags = ["--accept-dns=${boolToString cfg.acceptDns}"];
     };
 
     systemd.services.tailscaled = {
@@ -109,7 +124,8 @@ in {
 
     networking.firewall = {
       checkReversePath = "loose";
-      trustedInterfaces = mkIf (!cfg.trusted) (mkForce []);
+      # Never drop loopback: the systemd-resolved stub (127.0.0.53) and local services rely on it.
+      trustedInterfaces = mkIf (!cfg.trusted) (mkForce ["lo"]);
       interfaces.${cfg.interfaceName} = {
         inherit (cfg) allowedTCPPorts allowedUDPPorts;
       };

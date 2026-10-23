@@ -83,7 +83,7 @@ in {
         "d ${systemInfo.persistStorageDir} 0755 root root -"
         "d ${systemInfo.persistMediaDir} 0755 vops ${defaultGroup} -"
         "d ${systemInfo.persistBackupDir} 0755 root root -"
-        "d ${systemInfo.persistBackupDir}/dumps 0700 root root -"
+        "d ${systemInfo.persistBackupDir}/dumps 0750 vops ${defaultGroup} -"
       ]
       ++ optional (config.services ? borgbackup && config.services.borgbackup ? repos && config.services.borgbackup.repos != {})
       "d ${systemInfo.persistBackupDir}/repos 0750 borg borg -"

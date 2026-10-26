@@ -77,6 +77,10 @@ in {
       authKeyFile = dummySecretFile;
     };
 
+    nsCrowdsecFirewallBouncer = {
+      apiKey = dummySecretFile;
+    };
+
     nsWireguardHost = {
       ips = ["10.0.0.1/24"];
       listenPort = 51820;

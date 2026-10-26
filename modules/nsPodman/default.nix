@@ -8,24 +8,11 @@ with lib; let
   cfg = config.nsModules.nsPodman;
 in {
   options.nsModules.nsPodman = {
-    enable = mkEnableOption "Rootless Podman engine with auto-prune garbage collection";
+    enable = mkEnableOption "Rootless Podman engine";
     enableBtrfs = mkOption {
       type = types.bool;
       default = false;
       description = "Enable btrfs storage driver for rootless Podman.";
-    };
-    # TODO(autoPrune): Should this be protected with backup enabled?
-    autoPrune = {
-      enable = mkOption {
-        type = types.bool;
-        default = true;
-        description = "Enable daily automated podman system prune garbage collection.";
-      };
-      dates = mkOption {
-        type = types.str;
-        default = "03:00";
-        description = "Calendar schedule for when podman system prune runs.";
-      };
     };
   };
 
@@ -47,21 +34,6 @@ in {
     systemd.user.extraConfig = ''
       DefaultEnvironment="PATH=/run/wrappers/bin:/run/current-system/sw/bin:/usr/bin:/bin"
     '';
-
-    systemd.user.services."podman-cleanup" = mkIf cfg.autoPrune.enable {
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${pkgs.podman}/bin/podman system prune -af";
-      };
-    };
-
-    systemd.user.timers."podman-cleanup" = mkIf cfg.autoPrune.enable {
-      timerConfig = {
-        OnCalendar = cfg.autoPrune.dates;
-        Persistent = true;
-      };
-      wantedBy = ["timers.target"];
-    };
 
     # FIXME(podman): Workaround for podman-user-wait-network-online.service
     # <https://github.com/nixos/nixpkgs/issues/498524>

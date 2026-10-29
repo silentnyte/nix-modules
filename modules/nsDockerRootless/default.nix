@@ -1,3 +1,4 @@
+# NOTE: Unused module
 {
   lib,
   pkgs,

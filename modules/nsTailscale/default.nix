@@ -110,6 +110,20 @@ in {
             ${pkgs.systemd}/bin/systemctl restart tailscaled.service
           fi
         '';
+
+        # Systemd security hardening
+        ProtectSystem = "strict";
+        ProtectHome = true;
+        PrivateTmp = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        RestrictNamespaces = true;
+        RestrictRealtime = true;
+        RestrictSUIDSGID = true;
+        MemoryDenyWriteExecute = true;
+        LockPersonality = true;
+        CapabilityBoundingSet = "";
       };
     };
 

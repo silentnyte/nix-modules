@@ -19,15 +19,8 @@ in {
 
     quadletUsers = mkOption {
       type = types.listOf types.str;
-      default =
-        filter (
-          u:
-            (config ? home-manager && config.home-manager ? users)
-            && (config.home-manager.users ? ${u})
-            && ((config.home-manager.users.${u}.hmModules.hmQuadletNix.enable or false) == true)
-        )
-        systemInfo.users;
-      description = "Users with hmQuadletNix enabled who require stack directory persistence and bind-mounts.";
+      default = ["vops"];
+      description = "Users with Quadlet/container stacks enabled who require stack directory persistence and bind-mounts.";
     };
 
     extraDirectories = mkOption {

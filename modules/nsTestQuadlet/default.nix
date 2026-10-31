@@ -17,7 +17,7 @@ in {
         image = "docker.io/library/debian:stable-slim";
 
         userns = "keep-id";
-        # user = "1000:100";
+        user = "1000:100";
 
         addGroups = [
           "55" # adm

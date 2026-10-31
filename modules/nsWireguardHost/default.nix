@@ -73,8 +73,5 @@ in {
       allowedUDPPorts = [cfg.listenPort];
       trustedInterfaces = optional cfg.trusted "wg0";
     };
-
-    # Required for Podman bridge traffic to be forwarded through wg0
-    boot.kernel.sysctl."net.ipv4.ip_forward" = mkDefault 1;
   };
 }

@@ -145,8 +145,6 @@ in {
       };
     };
 
-    boot.kernel.sysctl."net.ipv4.ip_forward" = mkDefault 1;
-
     # Impermanence state persistence for Tailscale node credentials
     environment.persistence = mkIf (systemInfo
       != null

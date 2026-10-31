@@ -29,7 +29,6 @@ in {
   # Base system requirements for minimal NixOS evaluation
   boot.loader.grub.enable = false;
   boot.loader.systemd-boot.enable = true;
-  boot.kernel.sysctl."net.ipv4.ip_forward" = 1;
   fileSystems."/" = {
     device = "/dev/dummy";
     fsType = "ext4";

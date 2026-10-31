@@ -26,7 +26,6 @@ in {
 
     boot.kernel.sysctl = {
       "net.ipv4.ip_unprivileged_port_start" = mkDefault 0;
-      "net.ipv4.ip_forward" = mkDefault 1;
     };
 
     # Ensure systemd user services have access to security wrappers (like newuidmap and newgidmap)

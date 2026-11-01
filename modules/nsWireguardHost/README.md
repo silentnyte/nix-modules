@@ -1,18 +1,10 @@
 # nsWireguardHost Module
 
-Deploys and configures the nsWireguardHost module.
+Host-level WireGuard VPN Interface.
 
-## Additional Instructions & Links
+## Example Configuration
 
-nix-system-modules/modules/nsWireguardHost/default.nix
-
-## Overview
-
-This module is configured using `nsModules.nsWireguardHost` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsWireguardHost = {

@@ -1,18 +1,10 @@
 # nsTemplate Module
 
-Deploys and configures the nsTemplate module.
+Clear, meaningful description of this system service or feature.
 
-## Additional Instructions & Links
+## Example Configuration
 
-nix-system-modules/ns<Name>/default.nix
-
-## Overview
-
-This module is configured using `nsModules.nsTemplate` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsTemplate = {

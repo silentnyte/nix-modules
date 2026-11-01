@@ -1,14 +1,10 @@
 # nsPodman Module
 
-Deploys and configures the nsPodman module.
+Rootless Podman engine.
 
-## Overview
+## Example Configuration
 
-This module is configured using `nsModules.nsPodman` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsPodman = {

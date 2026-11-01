@@ -1,4 +1,5 @@
-# NOTE: Unused module
+# > [!NOTE]
+# > Unused module
 {
   config,
   lib,

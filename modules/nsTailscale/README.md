@@ -1,18 +1,10 @@
 # nsTailscale Module
 
-Deploys and configures the nsTailscale module.
+Tailscale mesh networking daemon.
 
-## Additional Instructions & Links
+## Example Configuration
 
-nix-system-modules/modules/nsTailscale/default.nix
-
-## Overview
-
-This module is configured using `nsModules.nsTailscale` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsTailscale = {

@@ -1,14 +1,13 @@
 # nsRestic Module
 
-Deploys and configures the nsRestic module.
+Restic repository backups for container persistence.
 
-## Overview
+> [!NOTE]
+> Unused module
 
-This module is configured using `nsModules.nsRestic` in your host's configurations.
+## Example Configuration
 
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsRestic = {

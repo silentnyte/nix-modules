@@ -8,7 +8,7 @@ with lib; let
   cfg = config.nsModules.nsNodeExporter;
 in {
   options.nsModules.nsNodeExporter = {
-    enable = mkEnableOption "Node Exporter";
+    enable = mkEnableOption "Prometheus Node Exporter host metrics collection service";
     openFirewall = mkOption {
       type = types.bool;
       default = true;

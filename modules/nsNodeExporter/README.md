@@ -1,14 +1,10 @@
 # nsNodeExporter Module
 
-Deploys and configures the nsNodeExporter module.
+Prometheus Node Exporter host metrics collection service.
 
-## Overview
+## Example Configuration
 
-This module is configured using `nsModules.nsNodeExporter` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsNodeExporter = {

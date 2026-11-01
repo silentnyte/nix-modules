@@ -1,14 +1,10 @@
 # nsPersistence Module
 
-Deploys and configures the nsPersistence module.
+Universal Quadlet and system impermanence mapping.
 
-## Overview
+## Example Configuration
 
-This module is configured using `nsModules.nsPersistence` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsPersistence = {
@@ -27,5 +23,5 @@ nsModules.nsPersistence = {
 | `enableImpermanence` | `bool` | `true` | Enable NixOS impermanence for system files and user home directories. |
 | `extraDirectories` | `listOf str` | `[ ]` | Extra system directories to persist under impermanence. |
 | `extraFiles` | `listOf str` | `[ ]` | Extra system files to persist under impermanence. |
-| `quadletUsers` | `listOf str` | `[ ]` | Users with hmQuadletNix enabled who require stack directory persistence and bind-mounts. |
+| `quadletUsers` | `listOf str` | `[ "vops" ]` | Users with Quadlet/container stacks enabled who require stack directory persistence and bind-mounts. |
 

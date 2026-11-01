@@ -1,14 +1,10 @@
 # nsCrowdsecFirewallBouncer Module
 
-Deploys and configures the nsCrowdsecFirewallBouncer module.
+CrowdSec firewall bouncer for nftables threat blocking.
 
-## Overview
+## Example Configuration
 
-This module is configured using `nsModules.nsCrowdsecFirewallBouncer` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsCrowdsecFirewallBouncer = {

@@ -8,7 +8,7 @@ with lib; let
   cfg = config.nsModules.nsCrowdsecFirewallBouncer;
 in {
   options.nsModules.nsCrowdsecFirewallBouncer = {
-    enable = mkEnableOption "CrowdSec Firewall Bouncer";
+    enable = mkEnableOption "CrowdSec firewall bouncer for nftables threat blocking";
 
     apiKey = mkOption {
       type = types.path;

@@ -1,14 +1,10 @@
 # nsVscodeServer Module
 
-Deploys and configures the nsVscodeServer module.
+VS Code Server and nix-ld support.
 
-## Overview
+## Example Configuration
 
-This module is configured using `nsModules.nsVscodeServer` in your host's configurations.
-
-## Example Hub-Side Configuration (`systems/<host>/configuration.nix`)
-
-Add the following code snippet to your machine's configuration to enable and configure the module:
+*File: `systems/<host>/configuration.nix`*
 
 ```nix
 nsModules.nsVscodeServer = {

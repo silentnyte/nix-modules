@@ -1,4 +1,3 @@
-# nix-system-modules/ns<Name>/default.nix
 {
   config,
   lib,
@@ -14,7 +13,8 @@ in {
   ];
 
   options.nsModules.nsTemplate = {
-    enable = mkEnableOption "<Short description of system feature>";
+    # Provide a clear, meaningful description of the module (used in generated docs)
+    enable = mkEnableOption "Clear, meaningful description of this system service or feature";
 
     # Add typed options here. Example:
     # port = mkOption {

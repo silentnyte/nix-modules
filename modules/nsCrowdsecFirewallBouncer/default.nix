@@ -6,6 +6,7 @@
 }:
 with lib; let
   cfg = config.nsModules.nsCrowdsecFirewallBouncer;
+  apiUrl = removeSuffix "/" cfg.apiUrl;
 in {
   options.nsModules.nsCrowdsecFirewallBouncer = {
     enable = mkEnableOption "CrowdSec firewall bouncer for nftables threat blocking";
@@ -59,9 +60,25 @@ in {
     systemd.services.crowdsec-firewall-bouncer = {
       after = ["network-online.target"];
       wants = ["network-online.target"];
+      preStart = ''
+        echo "Waiting for CrowdSec LAPI at ${apiUrl} to be ready..."
+        for i in $(seq 1 30); do
+          CODE=$(${pkgs.curl}/bin/curl -skL --connect-timeout 2 --max-time 3 -o /dev/null -w "%{http_code}" "${apiUrl}/health" 2>/dev/null || true)
+          if [ -z "$CODE" ] || [ "$CODE" = "000" ]; then
+            CODE=$(${pkgs.curl}/bin/curl -skL --connect-timeout 2 --max-time 3 -o /dev/null -w "%{http_code}" "${apiUrl}/v1/heartbeat" 2>/dev/null || true)
+          fi
+          if [ -n "$CODE" ] && [ "$CODE" -ge 200 ] 2>/dev/null && [ "$CODE" -le 499 ] 2>/dev/null; then
+            echo "CrowdSec LAPI is ready (HTTP $CODE)."
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "Warning: CrowdSec LAPI at ${apiUrl} not responding after 60s, proceeding anyway." >&2
+      '';
       serviceConfig = {
         Restart = "on-failure";
         RestartSec = "5s";
+        TimeoutStartSec = "90s";
       };
     };
 

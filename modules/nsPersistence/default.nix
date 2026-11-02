@@ -103,6 +103,7 @@ in {
             name = "${systemInfo.homeRootDir}/${u}/stacks/data";
             value = {
               device = "${systemInfo.persistStateDir}/home/${u}/stacks/data";
+              fsType = "none";
               options = ["bind" "nofail" "x-systemd.requires=${systemInfo.persistStateDir}"];
             };
           }
@@ -110,6 +111,7 @@ in {
             name = "${systemInfo.homeRootDir}/${u}/stacks/config";
             value = {
               device = "${systemInfo.persistStorageDir}/home/${u}/stacks/config";
+              fsType = "none";
               options = ["bind" "nofail" "x-systemd.requires=${systemInfo.persistStorageDir}"];
             };
           }
@@ -118,6 +120,7 @@ in {
       // {
         "/media" = {
           device = "${systemInfo.persistMediaDir}";
+          fsType = "none";
           options = ["bind" "nofail" "x-systemd.requires=${systemInfo.persistStorageDir}"];
         };
       }

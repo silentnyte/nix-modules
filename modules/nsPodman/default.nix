@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   options,
   ...
 }:
@@ -23,12 +22,6 @@ with lib; let
 in {
   options.nsModules.nsPodman = {
     enable = mkEnableOption "Rootless Podman engine";
-
-    enableBtrfs = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable btrfs storage driver support for Podman.";
-    };
 
     enableQuadlet = mkOption {
       type = types.bool;
@@ -55,7 +48,6 @@ in {
       enable = true;
       dockerCompat = mkDefault true;
       defaultNetwork.settings.dns_enabled = true;
-      extraPackages = optional cfg.enableBtrfs pkgs.btrfs-progs;
       autoPrune = mkIf (cfg.autoPrune != null) {
         enable = mkDefault true;
         dates = mkDefault cfg.autoPrune;

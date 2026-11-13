@@ -13,7 +13,6 @@ with lib; {
     ./nsPodman
     ./nsRestic # NOTE: Unused module
     ./nsTailscale
-    ./nsTemplate # NOTE: Unused module
     ./nsTestQuadlet # NOTE: Unused module
     ./nsVscodeServer
     ./nsWireguardHost # NOTE: Unused module

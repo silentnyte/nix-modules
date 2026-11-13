@@ -49,7 +49,9 @@
       system = "x86_64-linux";
       modules = [
         self.nixosModules.default
+        ./modules/nsTemplate
         ./tests/ci.nix
+        {nsModules.nsTemplate.enable = true;}
       ];
     };
 

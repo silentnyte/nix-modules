@@ -9,7 +9,7 @@ See the [nix-platform README](../README.md) for overall architecture and [.agent
 ## Repository Role & Relationships
 
 - **Depends on**:
-  - `nixpkgs` (stable NixOS 25.11 channel).
+  - `nixpkgs` (stable NixOS 26.05 channel).
   - [impermanence](https://github.com/nix-community/impermanence) (ephemeral root filesystem persistence).
   - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (system-level Quadlet configuration).
   - [nixos-vscode-server](https://github.com/nix-community/nixos-vscode-server) (system-level VS Code server service).
@@ -20,24 +20,27 @@ See the [nix-platform README](../README.md) for overall architecture and [.agent
 
 ## Available Modules (`modules/`)
 
-All active modules are statically exported via `modules/default.nix` under the `nsModules.*` namespace:
+All active modules are statically exported via `modules/default.nix` under the `nsModules.*` namespace. This list is kept in sync automatically by `/nix-platform-documenter`:
 
+<!-- BEGIN:AUTO_LIST -->
 | Module | Namespace | Purpose & Scope |
 | :--- | :--- | :--- |
-| **nsCrowdsecFirewallBouncer** | `nsModules.nsCrowdsecFirewallBouncer` | Host firewall bouncer integrating CrowdSec remediation with `nftables`. |
-| **nsNodeExporter** | `nsModules.nsNodeExporter` | Prometheus Node Exporter service for host hardware and OS telemetry. |
-| **nsPersistence** | `nsModules.nsPersistence` | Declarative root filesystem persistence on ZFS/Btrfs using `impermanence`. |
-| **nsPodman** | `nsModules.nsPodman` | Host pre-configuration for rootless Podman (UID/GID subuid maps, setuid helpers, systemd limits). |
-| **nsTailscale** | `nsModules.nsTailscale` | Declarative Tailscale daemon management, routing options, and auth key handling. |
-| **nsVscodeServer** | `nsModules.nsVscodeServer` | Host-level Visual Studio Code remote server integration. |
+| **[nsCrowdsecFirewallBouncer](modules/nsCrowdsecFirewallBouncer/README.md)** | `nsModules.nsCrowdsecFirewallBouncer` | CrowdSec firewall bouncer for nftables threat blocking. |
+| **[nsNodeExporter](modules/nsNodeExporter/README.md)** | `nsModules.nsNodeExporter` | Prometheus Node Exporter host metrics collection service. |
+| **[nsPersistence](modules/nsPersistence/README.md)** | `nsModules.nsPersistence` | Universal Quadlet and system impermanence mapping. |
+| **[nsPodman](modules/nsPodman/README.md)** | `nsModules.nsPodman` | Rootless Podman engine. |
+| **[nsTailscale](modules/nsTailscale/README.md)** | `nsModules.nsTailscale` | Tailscale mesh networking daemon. |
+| **[nsVscodeServer](modules/nsVscodeServer/README.md)** | `nsModules.nsVscodeServer` | VS Code Server and nix-ld support. |
 
 ### Dormant & Reference Modules
-- **`nsBtrbkSnapshots`**: Automated Btrfs snapshot retention policy management.
-- **`nsDockerRootless`**: System-level rootless Docker configuration.
-- **`nsQuadletNix`**: System-level Quadlet package registration.
-- **`nsRestic`**: Declarative encrypted host-level backup runner.
-- **`nsWireguardHost`**: Native WireGuard network interface configuration.
-- **`nsTemplate`**: Canonical starter template for authoring new system modules.
+
+- [`nsBtrbkSnapshots`](modules/nsBtrbkSnapshots/README.md): Btrbk automated snapshots for state and storage subvolumes.
+- [`nsDockerRootless`](modules/nsDockerRootless/README.md): Rootless Docker daemon.
+- [`nsRestic`](modules/nsRestic/README.md): Restic repository backups for container persistence.
+- `nsTemplate`: Canonical starter template for authoring new modules (validated in CI).
+- [`nsTestQuadlet`](modules/nsTestQuadlet/README.md): Test Quadlet container definition.
+- [`nsWireguardHost`](modules/nsWireguardHost/README.md): Host-level WireGuard VPN Interface.
+<!-- END:AUTO_LIST -->
 
 ---
 
@@ -60,8 +63,4 @@ Every module exposes typed options documented in its respective directory.
 
 ## Documentation Policy
 
-Individual module `README.md` files are generated automatically. **Never manually edit module READMEs**. Run the documenter tool when adding or modifying options:
-```fish
-python3 /persist/storage/nix-platform/.agents/skills/nix-platform-documenter/scripts/generate_readmes.py nix-system-modules [module_name ...]
-```
-For complete documentation rules, see [.agents/rules/documentation.md](../.agents/rules/documentation.md).
+Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [.agents/rules/documentation.md](../.agents/rules/documentation.md) and `/nix-platform-documenter`.

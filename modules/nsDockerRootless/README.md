@@ -20,5 +20,5 @@ nsModules.nsDockerRootless = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `package` | `package` | `<derivation docker-29.6.0>` | The Docker package to use for the rootless Docker daemon. |
+| `package` | `package` | `<derivation docker-29.9.2>` | The Docker package to use for the rootless Docker daemon. |
 

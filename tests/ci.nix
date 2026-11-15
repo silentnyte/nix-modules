@@ -64,14 +64,6 @@ in {
 
   # All modules are auto-enabled via autoEnabledModules; only modules requiring secrets/options appear below
   nsModules = lib.recursiveUpdate autoEnabledModules {
-    nsRestic = {
-      repositories.ci-backup = {
-        repository = "/tmp/backup";
-        passwordFile = dummySecretFile;
-        credentialsFile = dummySecretFile;
-      };
-    };
-
     nsTailscale = {
       authKeyFile = dummySecretFile;
     };

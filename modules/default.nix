@@ -5,13 +5,11 @@
 }:
 with lib; {
   imports = [
-    ./nsBtrbkSnapshots # NOTE: Unused module
     ./nsCrowdsecFirewallBouncer
     ./nsDockerRootless # NOTE: Unused module
     ./nsNodeExporter
     ./nsPersistence
     ./nsPodman
-    ./nsRestic # NOTE: Unused module
     ./nsTailscale
     ./nsTestQuadlet # NOTE: Unused module
     ./nsVscodeServer

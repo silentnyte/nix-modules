@@ -138,8 +138,7 @@ in {
 
     networking.firewall = {
       checkReversePath = "loose";
-      # Never drop loopback: the systemd-resolved stub (127.0.0.53) and local services rely on it.
-      trustedInterfaces = mkIf (!cfg.trusted) (mkForce ["lo"]);
+      trustedInterfaces = optional cfg.trusted cfg.interfaceName;
       interfaces.${cfg.interfaceName} = {
         inherit (cfg) allowedTCPPorts allowedUDPPorts;
       };

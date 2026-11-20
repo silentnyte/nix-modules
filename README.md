@@ -2,7 +2,7 @@
 
 Reusable NixOS system-level modules in the `nix-platform` ecosystem. These modules manage host packages, kernel parameters, hardware daemons, system services, and rootless virtualization pre-configurations under the `nsModules.*` namespace.
 
-See the [nix-platform README](../README.md) for overall architecture and [.agents/rules/module-isolation.md](../.agents/rules/module-isolation.md) for boundary rules.
+See the [nix-platform README](../README.md) for overall architecture and [AGENTS.md §3](../AGENTS.md#3-module-isolation) for boundary rules.
 
 ---
 
@@ -61,4 +61,4 @@ Every module exposes typed options documented in its respective directory.
 
 ## Documentation Policy
 
-Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [.agents/rules/documentation.md](../.agents/rules/documentation.md) and `/nix-platform-documenter`.
+Individual module `README.md` files and the module list above are generated automatically. Never manually edit module READMEs — see [AGENTS.md §6](../AGENTS.md#6-automated-documentation) and `/nix-platform-documenter`.

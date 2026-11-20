@@ -34,9 +34,7 @@ All active modules are statically exported via `modules/default.nix` under the `
 
 ### Dormant & Reference Modules
 
-- [`nsBtrbkSnapshots`](modules/nsBtrbkSnapshots/README.md): Btrbk automated snapshots for state and storage subvolumes.
 - [`nsDockerRootless`](modules/nsDockerRootless/README.md): Rootless Docker daemon.
-- [`nsRestic`](modules/nsRestic/README.md): Restic repository backups for container persistence.
 - `nsTemplate`: Canonical starter template for authoring new modules (validated in CI).
 - [`nsTestQuadlet`](modules/nsTestQuadlet/README.md): Test Quadlet container definition.
 - [`nsWireguardHost`](modules/nsWireguardHost/README.md): Host-level WireGuard VPN Interface.

@@ -9,8 +9,6 @@ Host-level WireGuard VPN Interface.
 ```nix
 nsModules.nsWireguardHost = {
   enable = true;
-  ips = [ ];
-  listenPort = 25;
   peers = {
     "entry-name" = {
       allowedIPs = [ ];
@@ -19,8 +17,7 @@ nsModules.nsWireguardHost = {
       publicKey = "value";
     };
   };
-  privateKeyFile = config.sops.secrets."nsWireguardHost/private_key_file".path;
-  trusted = false;
+  privateKey = config.sops.secrets."nsWireguardHost/private_key".path;
 };
 ```
 
@@ -28,13 +25,10 @@ nsModules.nsWireguardHost = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `ips` | `listOf str` | `[ ]` | The IP address(es) to assign to the host's WireGuard interface (wg0). |
-| `listenPort` | `port` | `None` | The UDP port for the host WireGuard interface to listen on. |
 | `peers` | `listOf submodule` | `[ ]` | List of WireGuard peers to connect to this host. |
 | `peers.*.allowedIPs` | `listOf str` | `[ ]` | The list of IP addresses/subnets routed to this peer. |
 | `peers.*.endpoint` | `null or str` | `null` | The peer's endpoint address (host:port). |
 | `peers.*.persistentKeepalive` | `null or signed integer` | `null` | Interval in seconds between keepalive packets. |
 | `peers.*.publicKey` | `str` | `None` | The base64 public key of the peer. |
-| `privateKeyFile` | `path` | `None` | Path to the sops-managed secret file containing the WireGuard private key. |
-| `trusted` | `bool` | `false` | Whether to mark wg0 as a trusted interface (accept all traffic). Defaults to false for security. |
+| `privateKey` | `path` | `None` | Path to the sops-managed secret file containing the WireGuard private key. |
 

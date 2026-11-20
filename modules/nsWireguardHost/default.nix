@@ -2,25 +2,17 @@
 {
   config,
   lib,
+  systemInfo ? null,
   ...
 }:
 with lib; let
   cfg = config.nsModules.nsWireguardHost;
+  ips = optional (systemInfo != null && (systemInfo.wgIP or null) != null) "${systemInfo.wgIP}/24";
 in {
   options.nsModules.nsWireguardHost = {
     enable = mkEnableOption "Host-level WireGuard VPN Interface";
 
-    ips = mkOption {
-      type = types.listOf types.str;
-      description = "The IP address(es) to assign to the host's WireGuard interface (wg0).";
-    };
-
-    listenPort = mkOption {
-      type = types.port;
-      description = "The UDP port for the host WireGuard interface to listen on.";
-    };
-
-    privateKeyFile = mkOption {
+    privateKey = mkOption {
       type = types.path;
       description = "Path to the sops-managed secret file containing the WireGuard private key.";
     };
@@ -51,17 +43,13 @@ in {
       default = [];
       description = "List of WireGuard peers to connect to this host.";
     };
-
-    trusted = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Whether to mark wg0 as a trusted interface (accept all traffic). Defaults to false for security.";
-    };
   };
 
   config = mkIf cfg.enable {
     networking.wireguard.interfaces.wg0 = {
-      inherit (cfg) ips listenPort privateKeyFile;
+      ips = mkDefault ips;
+      listenPort = mkDefault 51842;
+      privateKeyFile = cfg.privateKey;
       peers =
         map (peer: {
           inherit (peer) publicKey allowedIPs endpoint persistentKeepalive;
@@ -69,9 +57,8 @@ in {
         cfg.peers;
     };
 
-    networking.firewall = {
-      allowedUDPPorts = [cfg.listenPort];
-      trustedInterfaces = optional cfg.trusted "wg0";
-    };
+    networking.firewall.allowedUDPPorts =
+      optional (config.networking.wireguard.interfaces.wg0.listenPort != null)
+      config.networking.wireguard.interfaces.wg0.listenPort;
   };
 }

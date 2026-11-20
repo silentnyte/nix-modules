@@ -8,27 +8,13 @@
 }:
 with lib; let
   cfg = config.nsModules.nsTailscale;
+  loginServer =
+    if (systemInfo != null && (systemInfo.domain or null) != null)
+    then "https://hs.${systemInfo.domain}"
+    else null;
 in {
   options.nsModules.nsTailscale = {
     enable = mkEnableOption "Tailscale mesh networking daemon";
-
-    port = mkOption {
-      type = types.port;
-      default = 41641;
-      description = "The UDP port for the Tailscale daemon to listen on for peer traffic.";
-    };
-
-    interfaceName = mkOption {
-      type = types.str;
-      default = "tailscale0";
-      description = "Name of the Tailscale network interface.";
-    };
-
-    trusted = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Whether to mark the Tailscale interface as trusted (accept all incoming traffic). Defaults to false for strict port security.";
-    };
 
     allowedTCPPorts = mkOption {
       type = types.listOf types.port;
@@ -36,60 +22,22 @@ in {
       description = "List of TCP ports to allow on the Tailscale interface.";
     };
 
-    allowedUDPPorts = mkOption {
-      type = types.listOf types.port;
-      default = [];
-      description = "List of UDP ports to allow on the Tailscale interface.";
-    };
-
-    loginServer = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      description = "Tailscale or Headscale login coordination server URL (e.g. https://headscale.example.com).";
-    };
-
-    authKeyFile = mkOption {
-      type = types.nullOr types.path;
-      default = null;
-      description = "Path to the sops-managed secret file containing the pre-auth key for non-interactive tailscale up.";
-    };
-
     extraUpFlags = mkOption {
       type = types.listOf types.str;
       default = [];
       description = "Additional command-line flags to pass to the tailscale up command.";
-    };
-
-    acceptDns = mkOption {
-      type = types.bool;
-      default = true;
-      description = ''
-        Whether tailscaled may manage DNS (MagicDNS) on this host.
-        Applied on every start via `tailscale set`, so it overrides
-        preferences saved by a manual `tailscale up`.
-
-        With the Headscale server setting `override_local_dns = false`,
-        this only adds a split route for the tailnet base domain and the
-        host keeps using its configured nameservers.
-      '';
-    };
-
-    autoHeal = mkOption {
-      type = types.bool;
-      default = true;
-      description = "Whether to enable a periodic health watchdog to automatically restart tailscaled if it gets stuck in an uninitialized or NoState error state.";
     };
   };
 
   config = mkIf cfg.enable {
     services.tailscale = {
       enable = true;
-      inherit (cfg) port interfaceName authKeyFile;
-      openFirewall = true;
+      port = mkDefault 41641;
+      openFirewall = mkDefault true;
       extraUpFlags =
         cfg.extraUpFlags
-        ++ optional (cfg.loginServer != null) "--login-server=${cfg.loginServer}";
-      extraSetFlags = ["--accept-dns=${boolToString cfg.acceptDns}"];
+        ++ optional (loginServer != null) "--login-server=${loginServer}";
+      extraSetFlags = mkDefault ["--accept-dns=true"];
     };
 
     systemd.services.tailscaled = {
@@ -97,7 +45,8 @@ in {
       wants = ["network-online.target"];
     };
 
-    systemd.services.tailscale-heal = mkIf cfg.autoHeal {
+    systemd.services.tailscale-heal = {
+      enable = mkDefault true;
       description = "Tailscale Self-Healing Watchdog";
       after = ["network-online.target" "tailscaled.service"];
       wants = ["network-online.target" "tailscaled.service"];
@@ -127,7 +76,8 @@ in {
       };
     };
 
-    systemd.timers.tailscale-heal = mkIf cfg.autoHeal {
+    systemd.timers.tailscale-heal = {
+      enable = mkDefault true;
       description = "Check Tailscale connectivity and heal if stuck";
       wantedBy = ["timers.target"];
       timerConfig = {
@@ -137,10 +87,9 @@ in {
     };
 
     networking.firewall = {
-      checkReversePath = "loose";
-      trustedInterfaces = optional cfg.trusted cfg.interfaceName;
-      interfaces.${cfg.interfaceName} = {
-        inherit (cfg) allowedTCPPorts allowedUDPPorts;
+      checkReversePath = mkDefault "loose";
+      interfaces.${config.services.tailscale.interfaceName} = {
+        inherit (cfg) allowedTCPPorts;
       };
     };
 

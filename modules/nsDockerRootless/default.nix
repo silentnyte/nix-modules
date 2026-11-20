@@ -24,9 +24,9 @@ in {
       enable = true;
       inherit (cfg) package;
       rootless = {
-        enable = true;
+        enable = mkDefault true;
         inherit (cfg) package;
-        setSocketVariable = true;
+        setSocketVariable = mkDefault true;
       };
     };
   };

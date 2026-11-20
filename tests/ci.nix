@@ -64,18 +64,12 @@ in {
 
   # All modules are auto-enabled via autoEnabledModules; only modules requiring secrets/options appear below
   nsModules = lib.recursiveUpdate autoEnabledModules {
-    nsTailscale = {
-      authKeyFile = dummySecretFile;
-    };
-
     nsCrowdsecFirewallBouncer = {
       apiKey = dummySecretFile;
     };
 
     nsWireguardHost = {
-      ips = ["10.0.0.1/24"];
-      listenPort = 51820;
-      privateKeyFile = dummySecretFile;
+      privateKey = dummySecretFile;
     };
   };
 

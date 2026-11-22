@@ -19,17 +19,68 @@ in {
     allowedTCPPorts = mkOption {
       type = types.listOf types.port;
       default = [];
-      description = "List of TCP ports to allow on the Tailscale interface.";
+      description = "List of TCP ports to allow from any peer on the Tailscale interface.";
+    };
+
+    peerRules = mkOption {
+      type = types.listOf (types.submodule {
+        options = {
+          sourceIP = mkOption {
+            type = types.str;
+            description = "Tailscale peer IP or CIDR permitted by this rule.";
+          };
+          tcpPorts = mkOption {
+            type = types.listOf types.port;
+            default = [];
+            description = "TCP ports allowed from this Tailscale peer.";
+          };
+          udpPorts = mkOption {
+            type = types.listOf types.port;
+            default = [];
+            description = "UDP ports allowed from this Tailscale peer.";
+          };
+        };
+      });
+      default = [];
+      description = "Source-IP-scoped firewall rules applied on the Tailscale interface.";
+    };
+
+    extraSetFlags = mkOption {
+      type = types.listOf types.str;
+      default = [];
+      description = "Additional flags appended to the hardened `tailscale set` defaults on boot/rebuild.";
     };
 
     extraUpFlags = mkOption {
       type = types.listOf types.str;
       default = [];
-      description = "Additional command-line flags to pass to the tailscale up command.";
+      description = "Additional command-line flags passed to `tailscale up` (only applied by NixOS when `services.tailscale.authKeyFile` is set).";
     };
   };
 
-  config = mkIf cfg.enable {
+  config = mkIf cfg.enable (let
+    tsIf = config.services.tailscale.interfaceName;
+    isV6 = s: hasInfix ":" s;
+    renderNftRule = rule: let
+      addrMatch =
+        if isV6 rule.sourceIP
+        then "ip6 saddr ${rule.sourceIP}"
+        else "ip saddr ${rule.sourceIP}";
+      fmtPorts = ports: "{ ${concatStringsSep ", " (map toString ports)} }";
+    in
+      optional (rule.tcpPorts != []) ''iifname "${tsIf}" ${addrMatch} tcp dport ${fmtPorts rule.tcpPorts} accept comment "tailscale-peer"''
+      ++ optional (rule.udpPorts != []) ''iifname "${tsIf}" ${addrMatch} udp dport ${fmtPorts rule.udpPorts} accept comment "tailscale-peer"'';
+    renderIptRule = rule: let
+      bin =
+        if isV6 rule.sourceIP
+        then "ip6tables"
+        else "iptables";
+    in
+      map (p: ''${bin} -A nixos-fw -i ${tsIf} -s ${rule.sourceIP} -p tcp --dport ${toString p} -m comment --comment "tailscale-peer" -j nixos-fw-accept'') rule.tcpPorts
+      ++ map (p: ''${bin} -A nixos-fw -i ${tsIf} -s ${rule.sourceIP} -p udp --dport ${toString p} -m comment --comment "tailscale-peer" -j nixos-fw-accept'') rule.udpPorts;
+    nftPeerRules = concatLists (map renderNftRule cfg.peerRules);
+    iptPeerRules = concatLists (map renderIptRule cfg.peerRules);
+  in {
     services.tailscale = {
       enable = true;
       port = mkDefault 41641;
@@ -37,7 +88,17 @@ in {
       extraUpFlags =
         cfg.extraUpFlags
         ++ optional (loginServer != null) "--login-server=${loginServer}";
-      extraSetFlags = mkDefault ["--accept-dns=true"];
+      # Harden tailscaled client posture against a compromised coordination server (Headscale on vps):
+      # reject peer-advertised subnet routes and disable Tailscale SSH and webclient
+      extraSetFlags = mkDefault (
+        [
+          "--accept-dns=true"
+          "--accept-routes=false"
+          "--ssh=false"
+          "--webclient=false"
+        ]
+        ++ cfg.extraSetFlags
+      );
     };
 
     systemd.services.tailscaled = {
@@ -88,9 +149,15 @@ in {
 
     networking.firewall = {
       checkReversePath = mkDefault "loose";
-      interfaces.${config.services.tailscale.interfaceName} = {
+      interfaces.${tsIf} = {
         inherit (cfg) allowedTCPPorts;
       };
+      extraInputRules = mkIf (config.networking.firewall.backend == "nftables" && nftPeerRules != []) (
+        concatStringsSep "\n" nftPeerRules
+      );
+      extraCommands = mkIf (config.networking.firewall.backend == "iptables" && iptPeerRules != []) (
+        concatStringsSep "\n" iptPeerRules + "\n"
+      );
     };
 
     # Impermanence state persistence for Tailscale node credentials
@@ -103,5 +170,5 @@ in {
         "/var/lib/tailscale"
       ];
     };
-  };
+  });
 }

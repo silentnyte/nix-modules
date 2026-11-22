@@ -10,7 +10,15 @@ Tailscale mesh networking daemon.
 nsModules.nsTailscale = {
   enable = true;
   allowedTCPPorts = [ ];
+  extraSetFlags = [ ];
   extraUpFlags = [ ];
+  peerRules = {
+    "entry-name" = {
+      sourceIP = "value";
+      tcpPorts = [ ];
+      udpPorts = [ ];
+    };
+  };
 };
 ```
 
@@ -18,6 +26,11 @@ nsModules.nsTailscale = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `allowedTCPPorts` | `port` | `[ ]` | List of TCP ports to allow on the Tailscale interface. |
-| `extraUpFlags` | `listOf str` | `[ ]` | Additional command-line flags to pass to the tailscale up command. |
+| `allowedTCPPorts` | `port` | `[ ]` | List of TCP ports to allow from any peer on the Tailscale interface. |
+| `extraSetFlags` | `listOf str` | `[ ]` | Additional flags appended to the hardened `tailscale set` defaults on boot/rebuild. |
+| `extraUpFlags` | `listOf str` | `[ ]` | Additional command-line flags passed to `tailscale up` (only applied by NixOS when `services.tailscale.authKeyFile` is set). |
+| `peerRules` | `listOf submodule` | `[ ]` | Source-IP-scoped firewall rules applied on the Tailscale interface. |
+| `peerRules.*.sourceIP` | `str` | `None` | Tailscale peer IP or CIDR permitted by this rule. |
+| `peerRules.*.tcpPorts` | `port` | `[ ]` | TCP ports allowed from this Tailscale peer. |
+| `peerRules.*.udpPorts` | `port` | `[ ]` | UDP ports allowed from this Tailscale peer. |
 

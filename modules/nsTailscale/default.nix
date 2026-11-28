@@ -113,6 +113,8 @@ in {
       wants = ["network-online.target" "tailscaled.service"];
       serviceConfig = {
         Type = "oneshot";
+        # Suppress routine per-minute systemd start/finish and healthy check info logs
+        LogLevelMax = "warning";
         ExecStart = pkgs.writeShellScript "tailscale-heal" ''
           STATUS=$(${pkgs.tailscale}/bin/tailscale status 2>&1 || true)
           if echo "$STATUS" | grep -qE "unexpected state: NoState|fetch control key: 404"; then

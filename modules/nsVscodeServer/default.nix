@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 with lib; let
@@ -19,6 +20,12 @@ in {
         "$HOME/.vscode-server-insiders"
         "$HOME/.antigravity-ide-server"
       ];
+    };
+
+    systemd.user.services.auto-fix-vscode-server = {
+      # Skip system accounts (e.g., borg) and high-UID service accounts with non-writable homes (/var/empty)
+      unitConfig.ConditionUser = "!@system";
+      serviceConfig.ExecCondition = "${lib.getExe' pkgs.coreutils "test"} -w %h";
     };
   };
 }

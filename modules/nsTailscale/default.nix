@@ -45,6 +45,12 @@ in {
       description = "Source-IP-scoped firewall rules applied on the Tailscale interface.";
     };
 
+    acceptDns = mkOption {
+      type = types.bool;
+      default = true;
+      description = "Whether tailscaled accepts DNS configuration (MagicDNS and Split DNS) from the coordination server.";
+    };
+
     extraSetFlags = mkOption {
       type = types.listOf types.str;
       default = [];
@@ -92,7 +98,7 @@ in {
       # reject peer-advertised subnet routes and disable Tailscale SSH and webclient
       extraSetFlags = mkDefault (
         [
-          "--accept-dns=true"
+          "--accept-dns=${boolToString cfg.acceptDns}"
           "--accept-routes=false"
           "--ssh=false"
           "--webclient=false"

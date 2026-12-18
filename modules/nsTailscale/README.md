@@ -9,6 +9,7 @@ Tailscale mesh networking daemon.
 ```nix
 nsModules.nsTailscale = {
   enable = true;
+  acceptDns = true;
   allowedTCPPorts = [ ];
   extraSetFlags = [ ];
   extraUpFlags = [ ];
@@ -26,6 +27,7 @@ nsModules.nsTailscale = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
+| `acceptDns` | `bool` | `true` | Whether tailscaled accepts DNS configuration (MagicDNS and Split DNS) from the coordination server. |
 | `allowedTCPPorts` | `port` | `[ ]` | List of TCP ports to allow from any peer on the Tailscale interface. |
 | `extraSetFlags` | `listOf str` | `[ ]` | Additional flags appended to the hardened `tailscale set` defaults on boot/rebuild. |
 | `extraUpFlags` | `listOf str` | `[ ]` | Additional command-line flags passed to `tailscale up` (only applied by NixOS when `services.tailscale.authKeyFile` is set). |

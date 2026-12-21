@@ -10,7 +10,7 @@ Prometheus Node Exporter host metrics collection service.
 nsModules.nsNodeExporter = {
   enable = true;
   internalAllowedRanges = [ ];
-  openFirewall = true;
+  openFirewall = false;
 };
 ```
 
@@ -19,5 +19,5 @@ nsModules.nsNodeExporter = {
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `internalAllowedRanges` | `listOf str` | `[ "127.0.0.0/8" "::1/128" "172.16.0.0/12" ]` | Internal CIDR ranges permitted to access the Node Exporter port. |
-| `openFirewall` | `bool` | `true` | Whether to allow internal access to Node Exporter in the firewall. |
+| `openFirewall` | `bool` | `false` | Whether to open the Node Exporter port in the firewall for internalAllowedRanges. Disabled by default since rootless Podman containers (e.g. Alloy) scrape over host loopback (lo). |
 

@@ -11,8 +11,9 @@ in {
     enable = mkEnableOption "Prometheus Node Exporter host metrics collection service";
     openFirewall = mkOption {
       type = types.bool;
-      default = true;
-      description = "Whether to allow internal access to Node Exporter in the firewall.";
+      # Rootless Podman (Alloy) scrapes host.containers.internal:9100 via lo, which is already trusted
+      default = false;
+      description = "Whether to open the Node Exporter port in the firewall for internalAllowedRanges. Disabled by default since rootless Podman containers (e.g. Alloy) scrape over host loopback (lo).";
     };
     internalAllowedRanges = mkOption {
       type = types.listOf types.str;

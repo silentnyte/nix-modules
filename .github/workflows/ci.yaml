@@ -11,13 +11,16 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NIX_CONFIG: "extra-experimental-features = nix-command flakes pipe-operators"
+
 jobs:
   lint-and-format:
     name: Lint & Format Check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/determinate-nix-action@v3
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - name: Check Formatting (alejandra)
         run: nix fmt -- --check .
@@ -28,20 +31,20 @@ jobs:
 
   check-flake:
     name: Flake Check
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/determinate-nix-action@v3
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - name: Flake Check
         run: nix flake check --keep-going
 
   evaluate-config:
     name: Evaluate CI Configuration (Dummy Secrets)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/determinate-nix-action@v3
       - uses: DeterminateSystems/magic-nix-cache-action@main
       - name: Evaluate NixOS Toplevel Dry-Run
         run: nix build .#nixosConfigurations.ci.config.system.build.toplevel --dry-run

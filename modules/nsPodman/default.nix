@@ -67,9 +67,7 @@ in {
 
     # Ensure systemd user services have access to security wrappers (like newuidmap and newgidmap)
     # and system binaries in their default PATH.
-    systemd.user.extraConfig = ''
-      DefaultEnvironment="PATH=/run/wrappers/bin:/run/current-system/sw/bin:/usr/bin:/bin"
-    '';
+    systemd.user.settings.Manager.DefaultEnvironment = "PATH=/run/wrappers/bin:/run/current-system/sw/bin:/usr/bin:/bin";
 
     # FIXME(podman): Workaround for podman-user-wait-network-online.service
     # <https://github.com/nixos/nixpkgs/issues/498524>

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "commitMessageExtra": "from {{currentValue}} to {{newValue}}",
+  "timezone": "America/New_York",
+  // Saturday 04:00-06:59 local; aligns with daily 09:23 UTC (04:23 EST / 05:23 EDT) Forgejo cron
+  "schedule": ["* 4-6 * * 6"],
+  // Cooldown against freshly published/recalled or compromised releases
+  "minimumReleaseAge": "7 days",
+  // Queries OSV.dev on Forgejo (covers language ecosystems, not Nix flake inputs)
+  "osvVulnerabilityAlerts": true,
+  // Bypass schedule, cooldown, and dashboard approval; [SECURITY] / security label alerts via ntfy alerts-urgent
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null,
+    "addLabels": ["security"],
+    "commitMessageSuffix": "[SECURITY]",
+    "dependencyDashboardApproval": false
+  },
+  "extends": [
+    "config:recommended",
+    ":prHourlyLimitNone",
+    ":prConcurrentLimitNone"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 4-6 * * 6"],
+    "automergeType": "pr",
+    // Keep manual review since flake.lock bumps propagate to downstream hosts
+    "automerge": false,
+    "ignoreTests": false
+  },
+  // Opt-in beta manager; requires native `nix` binary on runner (runs-on: nix-latest)
+  "nix": {
+    "enabled": true
+  },
+  "rebaseWhen": "conflicted",
+  // Let Forgejo merge once CI passes (requires v10+) so the runner doesn't block waiting
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": "Group Nix flake input updates and require manual review",
+      "matchManagers": ["nix"],
+      "groupName": "nix flake inputs",
+      "addLabels": ["nix"],
+      "automerge": false
+    },
+    {
+      // Renovate's github-actions manager also parses .forgejo/workflows/*.yaml
+      "description": "Group and label Actions workflows",
+      "matchManagers": ["github-actions"],
+      "groupName": "Actions workflows",
+      "groupSlug": "actions-workflows",
+      "addLabels": ["github-actions"],
+      "automergeType": "pr",
+      "automerge": true,
+      "ignoreTests": false
+    }
+  ]
+}

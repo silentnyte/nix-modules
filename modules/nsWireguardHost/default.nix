@@ -1,4 +1,3 @@
-# nix-system-modules/modules/nsWireguardHost/default.nix
 {
   config,
   lib,

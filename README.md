@@ -1,4 +1,4 @@
-# nix-system-modules
+# nix-modules
 
 Reusable NixOS system-level modules in the `nix-platform` ecosystem. These modules manage host packages, kernel parameters, hardware daemons, system services, and rootless virtualization pre-configurations under the `nsModules.*` namespace.
 
@@ -14,7 +14,7 @@ See the [nix-platform README](../README.md) for overall architecture and [AGENTS
     - [quadlet-nix](https://github.com/SEIAROTg/quadlet-nix) (system-level Quadlet configuration).
     - [nixos-vscode-server](https://github.com/nix-community/nixos-vscode-server) (system-level VS Code server service).
 - **Depended on by**:
-    - [nix-system-config](../nix-system-config/README.md) imports this repository as a flake input (`inputs.nix-system-modules.nixosModules.default`).
+    - [nix-systems](../nix-systems/README.md) imports this repository as a flake input (`inputs.nix-modules.nixosModules.default`).
 
 ---
 

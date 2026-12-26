@@ -1,4 +1,3 @@
-# nix-system-modules/modules/nsTailscale/default.nix
 {
   config,
   lib,

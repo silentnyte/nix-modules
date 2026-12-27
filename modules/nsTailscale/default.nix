@@ -2,18 +2,20 @@
   config,
   lib,
   pkgs,
-  systemInfo ? null,
   ...
 }:
 with lib; let
   cfg = config.nsModules.nsTailscale;
-  loginServer =
-    if (systemInfo != null && (systemInfo.domain or null) != null)
-    then "https://hs.${systemInfo.domain}"
-    else null;
 in {
   options.nsModules.nsTailscale = {
     enable = mkEnableOption "Tailscale mesh networking daemon";
+
+    loginServer = mkOption {
+      type = types.nullOr types.str;
+      default = null;
+      example = "https://headscale.example.com";
+      description = "Optional Headscale/Tailscale coordination server URL passed as `--login-server=...` to `tailscale up`.";
+    };
 
     allowedTCPPorts = mkOption {
       type = types.listOf types.port;
@@ -92,7 +94,7 @@ in {
       openFirewall = mkDefault true;
       extraUpFlags =
         cfg.extraUpFlags
-        ++ optional (loginServer != null) "--login-server=${loginServer}";
+        ++ optional (cfg.loginServer != null) "--login-server=${cfg.loginServer}";
       # Harden tailscaled client posture against a compromised coordination server (Headscale on vps):
       # reject peer-advertised subnet routes and disable Tailscale SSH and webclient
       extraSetFlags = mkDefault (
@@ -168,14 +170,9 @@ in {
     };
 
     # Impermanence state persistence for Tailscale node credentials
-    environment.persistence = mkIf (systemInfo
-      != null
-      && config.nsModules ? nsPersistence
-      && config.nsModules.nsPersistence.enable
-      && config.nsModules.nsPersistence.enableImpermanence) {
-      "${systemInfo.persistStateDir}".directories = [
-        "/var/lib/tailscale"
-      ];
-    };
+    nsModules.nsPersistence.state.directories = mkIf (
+      config.nsModules.nsPersistence.enable
+      && config.nsModules.nsPersistence.enableImpermanence
+    ) ["/var/lib/tailscale"];
   });
 }

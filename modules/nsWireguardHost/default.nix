@@ -1,15 +1,20 @@
 {
   config,
   lib,
-  systemInfo ? null,
   ...
 }:
 with lib; let
   cfg = config.nsModules.nsWireguardHost;
-  ips = optional (systemInfo != null && (systemInfo.wgIP or null) != null) "${systemInfo.wgIP}/24";
 in {
   options.nsModules.nsWireguardHost = {
     enable = mkEnableOption "Host-level WireGuard VPN Interface";
+
+    ips = mkOption {
+      type = types.listOf types.str;
+      default = [];
+      example = ["192.0.2.1/24"];
+      description = "IP addresses/CIDRs assigned to the wg0 WireGuard interface.";
+    };
 
     privateKey = mkOption {
       type = types.path;
@@ -46,7 +51,7 @@ in {
 
   config = mkIf cfg.enable {
     networking.wireguard.interfaces.wg0 = {
-      ips = mkDefault ips;
+      ips = mkDefault cfg.ips;
       listenPort = mkDefault 51842;
       privateKeyFile = cfg.privateKey;
       peers =

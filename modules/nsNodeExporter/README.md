@@ -18,6 +18,6 @@ nsModules.nsNodeExporter = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `internalAllowedRanges` | `listOf str` | `[ "127.0.0.0/8" "::1/128" "172.16.0.0/12" ]` | Internal CIDR ranges permitted to access the Node Exporter port. |
+| `internalAllowedRanges` | `listOf str` | `[ ]` | Internal CIDR ranges permitted to access the Node Exporter port. Appends to the module's loopback and local container bridge base ranges; use `lib.mkForce` to replace them. |
 | `openFirewall` | `bool` | `false` | Whether to open the Node Exporter port in the firewall for internalAllowedRanges. Disabled by default since rootless Podman containers (e.g. Alloy) scrape over host loopback (lo). |
 

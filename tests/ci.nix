@@ -52,18 +52,19 @@ in {
     group = "users";
   };
 
-  # Mock systemInfo required by nsRestic and nsPersistence
-  _module.args.systemInfo = {
-    persistStateDir = "/tmp/persist/state";
-    persistStorageDir = "/tmp/persist/storage";
-    persistMediaDir = "/tmp/persist/media";
-    persistBackupDir = "/tmp/persist/backup";
-    homeRootDir = "/home";
-    users = ["ci"];
-  };
-
   # All modules are auto-enabled via autoEnabledModules; only modules requiring secrets/options appear below
   nsModules = lib.recursiveUpdate autoEnabledModules {
+    nsPersistence = {
+      state.dir = "/tmp/persist/state";
+      storage.dir = "/tmp/persist/storage";
+      media = {
+        enable = true;
+        dir = "/tmp/persist/media";
+      };
+      users = ["ci"];
+      stacks.users = ["ci"];
+    };
+
     nsCrowdsecFirewallBouncer = {
       apiKey = dummySecretFile;
     };

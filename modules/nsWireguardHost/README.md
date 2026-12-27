@@ -9,6 +9,7 @@ Host-level WireGuard VPN Interface.
 ```nix
 nsModules.nsWireguardHost = {
   enable = true;
+  ips = [ ];
   peers = {
     "entry-name" = {
       allowedIPs = [ ];
@@ -25,6 +26,7 @@ nsModules.nsWireguardHost = {
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
+| `ips` | `listOf str` | `[ ]` | IP addresses/CIDRs assigned to the wg0 WireGuard interface. |
 | `peers` | `listOf submodule` | `[ ]` | List of WireGuard peers to connect to this host. |
 | `peers.*.allowedIPs` | `listOf str` | `[ ]` | The list of IP addresses/subnets routed to this peer. |
 | `peers.*.endpoint` | `null or str` | `null` | The peer's endpoint address (host:port). |

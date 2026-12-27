@@ -23,15 +23,14 @@ See the [nix-platform README](../README.md) for overall architecture and [AGENTS
 All active modules are statically exported via `modules/default.nix` under the `nsModules.*` namespace. This list is kept in sync automatically by `/nix-platform-documenter`:
 
 <!-- BEGIN:AUTO_LIST -->
-
-| Module                                                                       | Namespace                             | Purpose & Scope                                           |
-| :--------------------------------------------------------------------------- | :------------------------------------ | :-------------------------------------------------------- |
-| **[nsCrowdsecFirewallBouncer](modules/nsCrowdsecFirewallBouncer/README.md)** | `nsModules.nsCrowdsecFirewallBouncer` | CrowdSec firewall bouncer for nftables threat blocking.   |
-| **[nsNodeExporter](modules/nsNodeExporter/README.md)**                       | `nsModules.nsNodeExporter`            | Prometheus Node Exporter host metrics collection service. |
-| **[nsPersistence](modules/nsPersistence/README.md)**                         | `nsModules.nsPersistence`             | Universal Quadlet and system impermanence mapping.        |
-| **[nsPodman](modules/nsPodman/README.md)**                                   | `nsModules.nsPodman`                  | Rootless Podman engine.                                   |
-| **[nsTailscale](modules/nsTailscale/README.md)**                             | `nsModules.nsTailscale`               | Tailscale mesh networking daemon.                         |
-| **[nsVscodeServer](modules/nsVscodeServer/README.md)**                       | `nsModules.nsVscodeServer`            | VS Code Server and nix-ld support.                        |
+| Module | Namespace | Purpose & Scope |
+| :--- | :--- | :--- |
+| **[nsCrowdsecFirewallBouncer](modules/nsCrowdsecFirewallBouncer/README.md)** | `nsModules.nsCrowdsecFirewallBouncer` | CrowdSec firewall bouncer for nftables threat blocking. |
+| **[nsNodeExporter](modules/nsNodeExporter/README.md)** | `nsModules.nsNodeExporter` | Prometheus Node Exporter host metrics collection service. |
+| **[nsPersistence](modules/nsPersistence/README.md)** | `nsModules.nsPersistence` | Two-tier system, user, and container stack persistence mapping. |
+| **[nsPodman](modules/nsPodman/README.md)** | `nsModules.nsPodman` | Rootless Podman engine. |
+| **[nsTailscale](modules/nsTailscale/README.md)** | `nsModules.nsTailscale` | Tailscale mesh networking daemon. |
+| **[nsVscodeServer](modules/nsVscodeServer/README.md)** | `nsModules.nsVscodeServer` | VS Code Server and nix-ld support. |
 
 ### Dormant & Reference Modules
 
@@ -39,7 +38,6 @@ All active modules are statically exported via `modules/default.nix` under the `
 - `nsTemplate`: Canonical starter template for authoring new modules (validated in CI).
 - [`nsTestQuadlet`](modules/nsTestQuadlet/README.md): Test Quadlet container definition.
 - [`nsWireguardHost`](modules/nsWireguardHost/README.md): Host-level WireGuard VPN Interface.
-
 <!-- END:AUTO_LIST -->
 
 ---

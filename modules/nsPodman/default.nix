@@ -1,24 +1,10 @@
 {
   config,
   lib,
-  options,
   ...
 }:
 with lib; let
   cfg = config.nsModules.nsPodman;
-
-  hmUsers =
-    if options ? home-manager
-    then config.home-manager.users
-    else {};
-
-  wslSocketPorts = map (u: u.hmModules.hmPodman.wslSocketPort) (
-    filter (
-      u:
-        (u.hmModules.hmPodman.enable or false)
-        && (u.hmModules.hmPodman.enableWslSocket or false)
-    ) (attrValues hmUsers)
-  );
 in {
   options.nsModules.nsPodman = {
     enable = mkEnableOption "Rootless Podman engine";
@@ -37,13 +23,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = length wslSocketPorts == length (unique wslSocketPorts);
-        message = "Multiple Home Manager users have hmModules.hmPodman.enableWslSocket enabled on the same wslSocketPort (${concatMapStringsSep ", " toString wslSocketPorts}). Disable enableWslSocket or assign distinct ports.";
-      }
-    ];
-
     virtualisation.podman = {
       enable = true;
       dockerCompat = mkDefault true;

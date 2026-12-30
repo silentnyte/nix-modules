@@ -12,10 +12,12 @@
     };
     nixos-vscode-server = {
       url = "github:nix-community/nixos-vscode-server";
+      inputs.flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     impermanence = {
       url = "github:nix-community/impermanence";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "";
     };
   };
 
